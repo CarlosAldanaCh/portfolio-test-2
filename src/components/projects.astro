@@ -2,6 +2,7 @@
 interface Project {
   title: string;
   image: string; // path inside /public
+  imageFit?: "contain" | "cover";
   repo: string;
   live?: string;
   status: string;
@@ -23,12 +24,13 @@ const projects: Project[] = [
   },
   {
     title: "Gold Recovery Prediction (Industrial ML)",
-    image: "/images/02_gold_recovery_prediction.png",
+    image: "/images/02_gold_recovery_prediction.webp",
+    imageFit: "contain",
     repo: "https://github.com/CarlosAldanaCh/Zyfra-gold-recovery-machine-learning-",
     status: "Featured",
     summary:
       "Predicts gold recovery efficiency in an industrial metallurgical process with strong data cleaning + modeling.",
-    metrics: "sMAPE ↓ 6.4% / 6.8% vs baseline ≈ 11.3% (≈42% error reduction).",
+    metrics: "Selection CV sMAPE — Final: 6.47% (Random Forest); Rougher: 6.84% (Decision Tree). Held-out test sMAPE not reported.",
     tags: ["scikit-learn", "Regression", "sMAPE", "Feature Engineering"],
   },
   {
@@ -98,7 +100,10 @@ const projects: Project[] = [
                   <img
                     src={project.image}
                     alt={project.title}
-                    class="w-full h-52 md:h-64 object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    class:list={[
+                      "w-full h-52 md:h-64 group-hover:scale-[1.02] transition-transform duration-300",
+                      project.imageFit === "contain" ? "object-contain" : "object-cover",
+                    ]}
                     loading="lazy"
                   />
 

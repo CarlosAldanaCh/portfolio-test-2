@@ -48,14 +48,17 @@ const SkillsList = () => {
       "NLP basics (vectorization + classical models)",
     ],
     "Analytics & EDA": [
+      "Power BI reporting and visualization",
+      "Power Query, DAX and data modeling",
       "Exploratory Data Analysis (EDA) + data quality checks",
       "Hypothesis-driven analysis & clear takeaways",
       "Visualization for decision-making (clean, minimal)",
       "Communicating results as business-ready insights",
     ],
     "Data & SQL": [
-      "SQL in PostgreSQL (joins, aggregations, windows basics)",
+      "SQL in PostgreSQL (joins, CTEs, window functions, aggregations)",
       "Data wrangling with Pandas/NumPy",
+      "Data cleaning, preparation and reporting automation",
       "Reproducible projects + Git/GitHub workflow",
     ],
   };
